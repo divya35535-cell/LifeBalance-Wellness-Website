@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeBalance | Student Wellness</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">Life<span>Balance</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#habits">Habits</a>
+    <a href="#tracker">Tracker</a>
+    <a href="#tips">Tips</a>
+  </nav>
+</header>
+
+<main>
+<section class="dashboard" id="dashboard">
+
+    <div class="dashboard-header">
+        <h2>Today's Wellness Dashboard 🌿</h2>
+        <p>Track your daily balance and build healthier habits.</p>
+    </div>
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+            <span class="card-icon">🌙</span>
+            <h3>Sleep</h3>
+            <p id="dashboardSleep">0 hrs</p>
+        </div>
+
+        <div class="dashboard-card">
+            <span class="card-icon">💧</span>
+            <h3>Water</h3>
+            <p id="dashboardWater">0 glasses</p>
+        </div>
+
+        <div class="dashboard-card">
+            <span class="card-icon">🏃</span>
+            <h3>Movement</h3>
+            <p id="dashboardMovement">0 min</p>
+        </div>
+
+        <div class="dashboard-card">
+            <span class="card-icon">📚</span>
+            <h3>Study</h3>
+            <p id="dashboardStudy">0 hrs</p>
+        </div>
+<section class="water-section" id="water">
+
+    <div class="section-heading">
+        <h2>💧 Water Tracker</h2>
+        <p>Stay hydrated throughout your day.</p>
+    </div>
+
+    <div class="water-card">
+
+        <div class="water-count">
+            <span id="waterCount">0</span>
+            <span>/ 8 glasses</span>
+        </div>
+
+        <div class="water-glasses" id="waterGlasses">
+            <span>💧</span>
+            <span>💧</span>
+            <span>💧</span>
+            <span>💧</span>
+            <span>💧</span>
+            <span>💧</span>
+            <span>💧</span>
+            <span>💧</span>
+        </div>
+
+        <div class="water-progress">
+            <div class="water-progress-bar" id="waterProgress"></div>
+        </div>
+
+        <button class="water-btn" onclick="addWater()">
+            + Add Glass
+        </button>
+
+        <button class="water-reset" onclick="resetWater()">
+            Reset
+        </button>
+
+        <p id="waterMessage">Start drinking water 💧</p>
+
+    </div>
+
+</section>
+<!-- =========================
+     MOOD TRACKER
+     ========================= -->
+
+<section class="mood-section" id="mood">
+
+    <div class="section-heading">
+        <h2>😊 Mood Tracker</h2>
+        <p>How are you feeling today?</p>
+    </div>
+
+    <div class="mood-card">
+
+        <div class="mood-options">
+
+            <button class="mood-btn" onclick="selectMood('Happy', '😄')">
+                <span>😄</span>
+                <small>Happy</small>
+            </button>
+
+            <button class="mood-btn" onclick="selectMood('Good', '🙂')">
+                <span>🙂</span>
+                <small>Good</small>
+            </button>
+
+            <button class="mood-btn" onclick="selectMood('Okay', '😐')">
+                <span>😐</span>
+                <small>Okay</small>
+            </button>
+
+            <button class="mood-btn" onclick="selectMood('Sad', '😔')">
+                <span>😔</span>
+                <small>Sad</small>
+            </button>
+
+            <button class="mood-btn" onclick="selectMood('Stressed', '😡')">
+                <span>😡</span>
+                <small>Stressed</small>
+            </button>
+
+        </div>
+
+        <div class="selected-mood">
+
+    <p>Today's Mood</p>
+
+    <div id="selectedMoodEmoji">😊</div>
+
+    <h3 id="selectedMoodText">
+        Select your mood
+    </h3>
+
+    <p id="moodMessage">
+        Choose an emoji above to record your mood.
+    </p>
+
+</div>
+
+    </div>
+
+</section>
+    </div>
+
+</section>
+<!-- =========================
+     DAILY GOALS
+     ========================= -->
+
+<section class="goals-section" id="goals">
+
+    <div class="section-heading">
+        <h2>🎯 Today's Goals</h2>
+        <p>Complete your daily wellness goals.</p>
+    </div>
+
+    <div class="goals-card">
+
+        <div class="goals-progress">
+
+            <div class="progress-info">
+                <span>Daily Progress</span>
+                <span id="goalPercentage">0%</span>
+            </div>
+
+            <div class="goal-progress-bar">
+                <div id="goalProgress"></div>
+            </div>
+
+            <p id="goalCount">0 / 4 goals completed</p>
+
+        </div>
+
+        <div class="goal-list">
+
+            <label class="goal-item">
+                <input type="checkbox" onchange="updateGoals()">
+                <span>💧 Drink 8 glasses of water</span>
+            </label>
+
+            <label class="goal-item">
+                <input type="checkbox" onchange="updateGoals()">
+                <span>📚 Study for 4 hours</span>
+            </label>
+
+            <label class="goal-item">
+                <input type="checkbox" onchange="updateGoals()">
+                <span>🏃 Walk or exercise for 30 minutes</span>
+            </label>
+
+            <label class="goal-item">
+                <input type="checkbox" onchange="updateGoals()">
+                <span>😴 Get 8 hours of sleep</span>
+            </label>
+
+        </div>
+
+        <button class="goal-reset" onclick="resetGoals()">
+            Reset Goals
+        </button>
+
+        <p id="goalMessage">
+            Start completing your goals today! 🌱
+        </p>
+
+    </div>
+
+</section>
+<!-- =========================
+     WEEKLY PROGRESS
+     ========================= -->
+
+<section class="weekly-section" id="progress">
+
+    <div class="section-heading">
+        <h2>📊 Weekly Progress</h2>
+        <p>See how your wellness score changes throughout the week.</p>
+    </div>
+
+    <div class="weekly-card">
+
+        <div class="chart-container">
+
+            <div class="chart-y-axis">
+                <span>100</span>
+                <span>80</span>
+                <span>60</span>
+                <span>40</span>
+                <span>20</span>
+                <span>0</span>
+            </div>
+
+            <div class="chart">
+
+                <div class="chart-grid">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="chart-bars">
+
+                    <div class="bar-container">
+                        <div class="bar" style="height: 65%;">
+                            <span>65</span>
+                        </div>
+                        <small>Mon</small>
+                    </div>
+
+                    <div class="bar-container">
+                        <div class="bar" style="height: 75%;">
+                            <span>75</span>
+                        </div>
+                        <small>Tue</small>
+                    </div>
+
+                    <div class="bar-container">
+                        <div class="bar" style="height: 55%;">
+                            <span>55</span>
+                        </div>
+                        <small>Wed</small>
+                    </div>
+
+                    <div class="bar-container">
+                        <div class="bar" style="height: 82%;">
+                            <span>82</span>
+                        </div>
+                        <small>Thu</small>
+                    </div>
+
+                    <div class="bar-container">
+                        <div class="bar" style="height: 70%;">
+                            <span>70</span>
+                        </div>
+                        <small>Fri</small>
+                    </div>
+
+                    <div class="bar-container">
+                        <div class="bar" style="height: 90%;">
+                            <span>90</span>
+                        </div>
+                        <small>Sat</small>
+                    </div>
+
+                    <div class="bar-container">
+                        <div class="bar" style="height: 78%;">
+                            <span>78</span>
+                        </div>
+                        <small>Sun</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="weekly-summary">
+
+            <div>
+                <h3>73</h3>
+                <p>Average Score</p>
+            </div>
+
+            <div>
+                <h3>90</h3>
+                <p>Best Score</p>
+            </div>
+
+            <div>
+                <h3>65</h3>
+                <p>Lowest Score</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section><!-- =========================
+     STREAK SYSTEM
+     ========================= -->
+
+<section class="streak-section" id="streak">
+
+    <div class="section-heading">
+        <h2>🔥 Your Streak</h2>
+        <p>Stay consistent and build healthy habits.</p>
+    </div>
+
+    <div class="streak-card">
+
+        <div class="streak-icon">
+            🔥
+        </div>
+
+        <div class="streak-number" id="streakNumber">
+            0
+        </div>
+
+        <h3>Day Streak</h3>
+
+        <p id="streakMessage">
+            Complete all your daily goals to start your streak! 🌱
+        </p>
+
+        <div class="streak-stats">
+
+            <div>
+                <strong id="streakBest">0</strong>
+                <span>Best Streak</span>
+            </div>
+
+            <div>
+                <strong id="streakCompleted">0</strong>
+                <span>Goals Completed</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================
+     ACHIEVEMENTS
+     ========================= -->
+
+<section class="achievement-section" id="achievements">
+
+    <div class="section-heading">
+        <h2>🏆 Achievements</h2>
+        <p>Complete healthy habits and unlock badges.</p>
+    </div>
+
+    <div class="achievement-grid">
+
+        <div class="achievement-card locked" id="badgeFirst">
+            <div class="achievement-icon">🌱</div>
+            <h3>First Step</h3>
+            <p>Complete your first goal.</p>
+            <span class="badge-status">🔒 Locked</span>
+        </div>
+
+        <div class="achievement-card locked" id="badgeWater">
+            <div class="achievement-icon">💧</div>
+            <h3>Hydration Hero</h3>
+            <p>Drink 8 glasses of water.</p>
+            <span class="badge-status">🔒 Locked</span>
+        </div>
+
+        <div class="achievement-card locked" id="badgeGoals">
+            <div class="achievement-icon">🎯</div>
+            <h3>Goal Crusher</h3>
+            <p>Complete all daily goals.</p>
+            <span class="badge-status">🔒 Locked</span>
+        </div>
+
+        <div class="achievement-card locked" id="badgeStreak">
+            <div class="achievement-icon">🔥</div>
+            <h3>Streak Starter</h3>
+            <p>Start your wellness streak.</p>
+            <span class="badge-status">🔒 Locked</span>
+        </div>
+
+        <div class="achievement-card locked" id="badgeMood">
+            <div class="achievement-icon">😊</div>
+            <h3>Mood Master</h3>
+            <p>Record your daily mood.</p>
+            <span class="badge-status">🔒 Locked</span>
+        </div>
+
+        <div class="achievement-card locked" id="badgeChampion">
+            <div class="achievement-icon">🏆</div>
+            <h3>Wellness Champion</h3>
+            <p>Complete all major activities.</p>
+            <span class="badge-status">🔒 Locked</span>
+        </div>
+
+    </div>
+
+</section>
+<section class="insights-section" id="insights">
+
+    <div class="section-heading">
+        <h2>🧠 Smart Wellness Insights</h2>
+        <p>Get personalized suggestions based on your daily habits.</p>
+    </div>
+
+    <div class="insights-card">
+
+        <div class="insight-inputs">
+
+            <div class="input-box">
+                <label for="smartSleep">😴 Sleep Hours</label>
+                <input type="number" id="smartSleep"
+                       min="0" max="12" value="8">
+            </div>
+
+            <div class="input-box">
+                <label for="smartMovement">🏃 Movement Minutes</label>
+                <input type="number" id="smartMovement"
+                       min="0" max="180" value="30">
+            </div>
+
+            <div class="input-box">
+                <label for="smartStudy">📚 Study Hours</label>
+                <input type="number" id="smartStudy"
+                       min="0" max="12" value="4">
+            </div>
+
+        </div>
+
+        <button class="insight-btn"
+                onclick="generateWellnessInsights()">
+            ✨ Analyze My Wellness
+        </button>
+
+        <div class="smart-score">
+
+            <div class="score-circle">
+                <span id="smartScore">0</span>
+                <small>/100</small>
+            </div>
+
+            <h3 id="smartSummary">
+                Complete your details to see your score.
+            </h3>
+
+        </div>
+
+        <div class="recommendation-box">
+
+            <h3>💡 Personalized Recommendations</h3>
+
+            <div id="recommendationList">
+
+                <p class="recommendation">
+                    🌱 Click "Analyze My Wellness" to get recommendations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+    <script src="script.js"></script>
+</body>
+</html>
+</body>
+</html>
+<button class="water-btn" onclick="addWater()">
+    + Add Glass
+</button>
+
+<button class="water-reset" onclick="resetWater()">
+    Reset
+</button>
